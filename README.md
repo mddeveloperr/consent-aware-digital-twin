@@ -8,11 +8,11 @@ The system estimates a user's emotional state from a face image, keeps it in a d
 
 ## How it works
 
-1. **Emotion model** (`AI_Emotion_Detection/`): a CNN that classifies 48x48 grayscale faces into the paper's 6 emotions: anger, fear, happiness, neutral, sadness and surprise.
-2. **Digital twin** (`server/services/`): stores current state and history in MongoDB, using a custom twin platform.
-3. **Consent analyzer** (`server/services/smart_consent_analyzer.py`): computes a weighted score from data consistency (0.3), emotional trust (0.4), stability (0.2) and trend (0.1). Stability is one minus the normalised standard deviation of the last 10 readings; trend is the change since the previous reading, per minute. Consent is granted only if the score is at least 0.6 **and** the emotion is happiness, neutral or surprise. Anything else, including a failed detection, is a revoke. A negative emotion with confidence of 0.7 or more is always revoked as high risk.
-4. **Blockchain log** (`server/services/ethereum_blockchain.py`): writes the decision as transaction data. There is no smart contract. User ids are replaced by a keyed hash. Each decision is also issued as a signed W3C Verifiable Credential (`consent_credential.py`), and the on-chain record holds its hash, the score, the emotion and the timestamp. Without wallet credentials, records are simulated and labelled as such, and no credential is issued.
-5. **Dashboard** (`src/`): React and TypeScript.
+1. **Emotion model** (`AI_Emotion_Detection/`): looks at the user's face and recognises one of six emotions: anger, fear, happiness, neutral, sadness or surprise. This tells the system how the user appears to feel when consent is requested.
+2. **Digital twin** (`server/services/`): keeps an up-to-date digital profile of the user, with their current emotion, emotional history and consent status. This lets each decision consider recent behaviour as well as a single moment.
+3. **Consent analyzer** (`server/services/`): decides whether data sharing should be allowed. It grants consent when the user appears calm or positive and their recent emotions are stable, and revokes it when they appear distressed or their emotion cannot be read.
+4. **Blockchain log** (`server/services/`): keeps a tamper-evident record of each logged consent decision, so it can be checked later. The user's identity is not shown in the record.
+5. **Dashboard** (`src/`): shows the user their detected emotion, their digital twin and their consent history, and lets them respond to consent requests.
 
 ## Setup
 
@@ -34,6 +34,8 @@ In a second terminal:
 npm ci
 npm run dev                      # dashboard on http://localhost:8080
 ```
+
+Blockchain logging needs an Ethereum Sepolia wallet, set in `.env`. Without one, records are simulated and labelled as such.
 
 Run the tests with `python -m pytest tests`.
 
