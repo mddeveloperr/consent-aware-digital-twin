@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "transaction_hash": "8e07ea3dec24ec18185011db5641f6fdb4e4fe489189d1b0bc063d0196c4272a",
+  "etherscan_url": "https://sepolia.etherscan.io/tx/8e07ea3dec24ec18185011db5641f6fdb4e4fe489189d1b0bc063d0196c4272a",
+  "block_number": 8965244,
+  "gas_used": 30400,
+  "status": 1,
+  "consent_data": {
+    "type": "consent_grant",
+    "user_id": "patient_demo_001",
+    "requester": "hospital_system_demo",
+    "data_type": "emotion_analysis",
+    "purpose": "mental_health_treatment",
+    "timestamp": 1754965351,
+    "consent_id": "consent_1754965351",
+    "blockchain_demo": true
+  },
+  "timestamp": "2025-08-12 03:22:36 UTC"
+}

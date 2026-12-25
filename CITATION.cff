@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Secure and Consent-Aware Emotional Digital Twins: An AI-Blockchain Framework for Ethical Data Sharing"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Ali
+    given-names: Dilawar
+    affiliation: "School of Computing, Ulster University"

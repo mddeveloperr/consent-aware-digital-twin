@@ -1,0 +1,23 @@
+{
+  "watch": ["server"],
+  "ext": "py,json",
+  "ignore": [
+    "server/__pycache__",
+    "server/*.pyc",
+    "server/results",
+    "server/models",
+    "server/test_*.py",
+    "server/*_test.py",
+    "server/check_server.py"
+  ],
+  "exec": "cd server && python dev_server.py",
+  "env": {
+    "NODE_ENV": "development",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "restartable": "rs",
+  "colours": true,
+  "verbose": true,
+  "delay": 1000,
+  "signal": "SIGTERM"
+}

@@ -1,0 +1,134 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+emotion_venv/
+
+# Environment variables
+.env
+.env.*
+!.env.template
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# Generated output (may contain face images or user data)
+server/results/
+server/analytics/
+uploads/
+*.pem
+*.key
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# FER2013 Dataset (large training data)
+FER2013 Dataset/
+AI_Emotion_Detection/data/
+data/train/
+data/test/
+data/validation/
+
+# Python executables
+*.exe
+
+# Large binary files
+python-*.exe
+
+# Temporary files
+*.tmp
+*.temp
+
+# MongoDB dumps
+*.bson
+
+# Compiled binary addons
+build/Release
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Bundle analyzer report
+bundle-analyzer-report.html
+
+# Local development files
+debug_*.py
+
+# Sensitive configuration files (keep templates)
+*config*.py
+!*config*.template.py
+
+# Backup files
+*.bak
+*.backup
+
+# Generated documentation
+docs/_build/
+
+# Pytest
+.pytest_cache/
+.coverage
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
